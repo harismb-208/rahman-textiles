@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-nav: #A90020;
+    --brand-deep-red: #8E001A;
+    --brand-gold: #C99A3A;
+    --brand-gold-light: #E2B859;
+    --brand-cream: #F8F0D9;
+    --brand-cream-warm: #F9F3E7;
+    --brand-dark: #171717;
+    --brand-footer: #0F1014;
+    --brand-text: #222222;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color: #222222;
+    background-color: #ffffff;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Subtle traditional damask / floral lattice background for cream header */
+.bg-cream-pattern {
+  background-color: #F9F3E7;
+  background-image: radial-gradient(#d4af37 0.75px, transparent 0.75px), radial-gradient(#d4af37 0.75px, #F9F3E7 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+  background-blend-mode: soft-light;
+}
+
+/* Subtle gold border styling matching mockup */
+.gold-card-border {
+  border: 1.5px solid #C99A3A;
+  box-shadow: 0 4px 15px rgba(201, 154, 58, 0.12);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-card-border:hover {
+  border-color: #E2B859;
+  box-shadow: 0 8px 25px rgba(201, 154, 58, 0.22);
+  transform: translateY(-2px);
+}
+
+/* Red button styling */
+.btn-red {
+  background-color: #A90020;
+  color: #ffffff;
+  transition: all 0.25s ease-in-out;
+}
+
+.btn-red:hover {
+  background-color: #8E001A;
+  box-shadow: 0 4px 12px rgba(169, 0, 32, 0.3);
+}
+
+/* Gold button styling */
+.btn-gold {
+  background: linear-gradient(135deg, #DFB14F 0%, #C99A3A 100%);
+  color: #1a1a1a;
+  font-weight: 600;
+  transition: all 0.25s ease-in-out;
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #ECD27D 0%, #DFB14F 100%);
+  box-shadow: 0 4px 16px rgba(201, 154, 58, 0.35);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C99A3A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8E001A;
+}
