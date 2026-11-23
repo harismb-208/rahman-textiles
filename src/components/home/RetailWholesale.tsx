@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Users, Building2, Send, CheckCircle2 } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -16,6 +18,63 @@ export function RetailWholesale() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      // Comparison cards reveal
+      const cards = cardsRef.current?.children;
+      if (cards) {
+        gsap.fromTo(
+          cards,
+          { opacity: 0, y: 35 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.85,
+            stagger: 0.15,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: cardsRef.current,
+              start: "top 85%",
+              once: true,
+            },
+          }
+        );
+      }
+
+      // Wholesale form reveal
+      if (formRef.current) {
+        gsap.fromTo(
+          formRef.current,
+          { opacity: 0, y: 40, scale: 0.98 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.85,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: formRef.current,
+              start: "top 85%",
+              once: true,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,7 +107,7 @@ export function RetailWholesale() {
   ];
 
   return (
-    <section id="retail-wholesale" className="py-14 md:py-20 bg-brand-ivory border-t border-brand-gold/25">
+    <section ref={sectionRef} id="retail-wholesale" className="py-14 md:py-20 bg-brand-ivory border-t border-brand-gold/25 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeading
@@ -58,12 +117,12 @@ export function RetailWholesale() {
         />
 
         {/* 2 Comparison Cards (Retail vs Wholesale) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        <div ref={cardsRef} className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           
           {/* Retail Card */}
-          <div className="rounded-xl p-6 sm:p-8 bg-white gold-card-border flex flex-col justify-between shadow-sm">
+          <div className="rounded-xl p-6 sm:p-8 bg-white gold-card-border flex flex-col justify-between shadow-sm transition-all duration-400 hover:shadow-xl hover:-translate-y-1">
             <div>
-              <div className="w-12 h-12 rounded-full bg-brand-gold/15 text-brand-burgundy flex items-center justify-center mb-4">
+              <div className="w-12 h-12 rounded-full bg-brand-gold/15 text-brand-burgundy flex items-center justify-center mb-4 transition-transform duration-300 hover:scale-110">
                 <Users className="w-6 h-6" />
               </div>
               <h3 className="text-xl sm:text-2xl font-serif font-bold text-brand-burgundy mb-2">
@@ -90,7 +149,7 @@ export function RetailWholesale() {
             <div>
               <a
                 href="#quick-enquiry"
-                className="btn-primary inline-flex items-center justify-center w-full py-2.5 rounded font-semibold text-xs sm:text-sm shadow"
+                className="btn-primary inline-flex items-center justify-center w-full py-2.5 rounded font-semibold text-xs sm:text-sm shadow transition-all duration-300 hover:scale-105 active:scale-95"
               >
                 Retail Enquiry
               </a>
@@ -98,12 +157,12 @@ export function RetailWholesale() {
           </div>
 
           {/* Wholesale Card */}
-          <div className="rounded-xl p-6 sm:p-8 bg-white border-2 border-brand-gold/60 flex flex-col justify-between shadow-md relative overflow-hidden">
+          <div className="rounded-xl p-6 sm:p-8 bg-white border-2 border-brand-gold/60 flex flex-col justify-between shadow-md relative overflow-hidden transition-all duration-400 hover:shadow-xl hover:-translate-y-1">
             <div className="absolute top-3 right-3 bg-brand-burgundy text-brand-goldLight text-[10px] font-bold uppercase px-3 py-1 rounded-full tracking-wider">
               Wholesale
             </div>
             <div>
-              <div className="w-12 h-12 rounded-full bg-brand-gold/20 text-brand-burgundy flex items-center justify-center mb-4">
+              <div className="w-12 h-12 rounded-full bg-brand-gold/20 text-brand-burgundy flex items-center justify-center mb-4 transition-transform duration-300 hover:scale-110">
                 <Building2 className="w-6 h-6" />
               </div>
               <h3 className="text-xl sm:text-2xl font-serif font-bold text-brand-burgundy mb-2">
@@ -130,7 +189,7 @@ export function RetailWholesale() {
             <div>
               <a
                 href="#wholesale-form"
-                className="btn-gold inline-flex items-center justify-center w-full py-2.5 rounded font-bold text-xs sm:text-sm shadow"
+                className="btn-gold inline-flex items-center justify-center w-full py-2.5 rounded font-bold text-xs sm:text-sm shadow transition-all duration-300 hover:scale-105 active:scale-95"
               >
                 Wholesale Enquiry
               </a>
@@ -140,7 +199,7 @@ export function RetailWholesale() {
         </div>
 
         {/* Dedicated Wholesale Enquiry Form */}
-        <div id="wholesale-form" className="bg-white rounded-xl p-6 sm:p-8 lg:p-10 gold-card-border shadow-lg max-w-4xl mx-auto">
+        <div ref={formRef} id="wholesale-form" className="bg-white rounded-xl p-6 sm:p-8 lg:p-10 gold-card-border shadow-lg max-w-4xl mx-auto">
           <div className="text-center mb-6">
             <h4 className="text-xl sm:text-2xl font-serif font-bold text-brand-burgundy">
               Wholesale Enquiry Form
@@ -260,7 +319,7 @@ export function RetailWholesale() {
             <div className="md:col-span-2 mt-2">
               <button
                 type="submit"
-                className="btn-primary w-full py-3 rounded font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow"
+                className="btn-primary w-full py-3 rounded font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow transition-all duration-300 hover:scale-[1.01] active:scale-95"
               >
                 <Send className="w-4 h-4" />
                 <span>Submit Wholesale Enquiry via WhatsApp</span>

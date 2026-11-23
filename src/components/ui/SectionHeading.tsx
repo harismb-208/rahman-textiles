@@ -1,4 +1,8 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 interface SectionHeadingProps {
   tag?: string;
@@ -17,8 +21,45 @@ export function SectionHeading({
   className = "",
   dark = false,
 }: SectionHeadingProps) {
+  const headingRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion || !headingRef.current) return;
+
+    const ctx = gsap.context(() => {
+      const items = headingRef.current?.children;
+      if (items) {
+        gsap.fromTo(
+          items,
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.75,
+            stagger: 0.1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: headingRef.current,
+              start: "top 88%",
+              once: true,
+            },
+          }
+        );
+      }
+    }, headingRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className={`mb-10 ${centered ? "text-center" : "text-left"} ${className}`}>
+    <div
+      ref={headingRef}
+      className={`mb-10 ${centered ? "text-center" : "text-left"} ${className}`}
+    >
       {tag && (
         <div className="flex items-center justify-center gap-3 mb-2.5">
           <div className="w-10 h-[1px] bg-brand-gold/60" />

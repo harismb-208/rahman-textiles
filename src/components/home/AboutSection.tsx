@@ -1,16 +1,92 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { ArrowRight, Star } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TESTIMONIALS_DATA } from "@/config/business";
 
 export function AboutSection() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const aboutImageRef = useRef<HTMLDivElement>(null);
+  const aboutTextRef = useRef<HTMLDivElement>(null);
+  const testimonialCardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      // Image reveals from left
+      if (aboutImageRef.current) {
+        gsap.fromTo(
+          aboutImageRef.current,
+          { opacity: 0, x: -45 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.85,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 80%",
+              once: true,
+            },
+          }
+        );
+      }
+
+      // About text reveals from right
+      if (aboutTextRef.current) {
+        gsap.fromTo(
+          aboutTextRef.current,
+          { opacity: 0, x: 45 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.85,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 80%",
+              once: true,
+            },
+          }
+        );
+      }
+
+      // Testimonial card reveals smoothly from bottom
+      if (testimonialCardRef.current) {
+        gsap.fromTo(
+          testimonialCardRef.current,
+          { opacity: 0, y: 35 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.85,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: testimonialCardRef.current,
+              start: "top 85%",
+              once: true,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   const testimonial = TESTIMONIALS_DATA[activeTestimonial];
 
   return (
-    <section id="about-us" className="py-12 md:py-16 bg-white">
+    <section ref={sectionRef} id="about-us" className="py-12 md:py-16 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
@@ -18,18 +94,21 @@ export function AboutSection() {
           {/* Left Block: About Rahman Textiles (7 Cols) */}
           <div className="lg:col-span-7 bg-brand-ivory rounded-xl p-5 sm:p-6 lg:p-8 border border-brand-gold/30 shadow-sm flex flex-col md:flex-row gap-6 items-center">
             
-            {/* Real Shop Interior / Showroom Photo */}
-            <div className="relative w-full md:w-5/12 aspect-[4/3] rounded-lg overflow-hidden gold-card-border shrink-0 shadow">
+            {/* Real Shop Interior Photo reveals from left */}
+            <div
+              ref={aboutImageRef}
+              className="relative w-full md:w-5/12 aspect-[4/3] rounded-lg overflow-hidden gold-card-border shrink-0 shadow-md group"
+            >
               <Image
                 src="/images/shop/interior-01.jpg"
                 alt="Rahman Textiles Kallakurichi Showroom Interior"
                 fill
-                className="object-cover"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>
 
-            {/* Content */}
-            <div className="flex-1 text-left">
+            {/* Content reveals from right */}
+            <div ref={aboutTextRef} className="flex-1 text-left">
               <h3 className="text-xl sm:text-2xl font-serif font-bold text-brand-burgundy mb-2.5">
                 About Rahman Textiles
               </h3>
@@ -42,7 +121,7 @@ export function AboutSection() {
               <div>
                 <a
                   href="#store-locator"
-                  className="btn-gold inline-flex items-center gap-2 px-5 py-2.5 rounded text-xs font-bold tracking-wide shadow-sm transition-transform active:scale-95"
+                  className="btn-gold inline-flex items-center gap-2 px-5 py-2.5 rounded text-xs font-bold tracking-wide shadow-sm transition-all duration-300 hover:scale-105 active:scale-95"
                 >
                   <span>Know More</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -52,10 +131,11 @@ export function AboutSection() {
 
           </div>
 
-          {/* Right Block: Testimonials (5 Cols) */}
+          {/* Right Block: Testimonials reveals smoothly (5 Cols) */}
           <div
+            ref={testimonialCardRef}
             id="testimonials"
-            className="lg:col-span-5 bg-brand-ivory rounded-xl p-5 sm:p-6 lg:p-8 border border-brand-gold/30 shadow-sm flex flex-col justify-between"
+            className="lg:col-span-5 bg-brand-ivory rounded-xl p-5 sm:p-6 lg:p-8 border border-brand-gold/30 shadow-sm flex flex-col justify-between transition-all duration-400 hover:shadow-lg"
           >
             <div>
               <h3 className="text-lg sm:text-xl font-serif font-bold text-brand-burgundy mb-4 text-left">
