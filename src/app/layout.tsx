@@ -1,33 +1,27 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter, Noto_Sans_Tamil } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import { BUSINESS_CONFIG } from "@/config/business";
-import { LanguageProvider } from "@/context/LanguageContext";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
-});
-
-const notoTamil = Noto_Sans_Tamil({
-  subsets: ["tamil"],
-  variable: "--font-noto-tamil",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rahmantextiles.in"),
   title: "Rahman Textiles | Premier Saree & Textile Showroom in Kallakurichi",
   description:
-    "Rahman Textiles is Kallakurichi's leading textile and saree destination. Discover authentic Kanchipuram silk sarees, wedding bridal collections, women's & men's wear, and premium fabrics sold by the metre. Retail & Wholesale.",
+    "Rahman Textiles is Kallakurichi's premier textile and saree destination. Discover authentic Kanchipuram silk sarees, wedding bridal collections, women's & men's wear, and premium fabrics sold by the metre. Retail & Wholesale.",
   keywords: [
     "Saree shop in Kallakurichi",
     "Textile shop in Kallakurichi",
@@ -50,8 +44,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/banners/hero-01.jpg",
-        width: 1200,
-        height: 630,
+        width: 1920,
+        height: 1080,
         alt: "Rahman Textiles Kallakurichi",
       },
     ],
@@ -121,17 +115,15 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable} ${notoTamil.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased min-h-screen flex flex-col bg-white">
-        <LanguageProvider>
-          {children}
-        </LanguageProvider>
+      <body className="antialiased min-h-screen flex flex-col bg-brand-ivory text-brand-text font-sans">
+        {children}
       </body>
     </html>
   );

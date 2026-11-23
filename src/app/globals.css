@@ -4,74 +4,88 @@
 
 @layer base {
   :root {
-    --brand-nav: #A90020;
-    --brand-deep-red: #8E001A;
-    --brand-gold: #C99A3A;
-    --brand-gold-light: #E2B859;
-    --brand-cream: #F8F0D9;
-    --brand-cream-warm: #F9F3E7;
-    --brand-dark: #171717;
-    --brand-footer: #0F1014;
-    --brand-text: #222222;
+    --brand-nav: #501D2A;
+    --brand-burgundy: #501D2A;
+    --brand-burgundy-sec: #682B3A;
+    --brand-gold: #C5A46D;
+    --brand-gold-light: #D9BE8E;
+    --brand-ivory: #F7F2E8;
+    --brand-beige: #E9DFCF;
+    --brand-dark: #1A1716;
+    --brand-text: #292321;
   }
 
   html {
     scroll-behavior: smooth;
-    color: #222222;
-    background-color: #ffffff;
+    color: #292321;
+    background-color: #F7F2E8;
   }
 
   body {
     overflow-x: hidden;
     font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    color: #292321;
+    background-color: #FFFFFF;
   }
 }
 
-/* Subtle traditional damask / floral lattice background for cream header */
-.bg-cream-pattern {
-  background-color: #F9F3E7;
-  background-image: radial-gradient(#d4af37 0.75px, transparent 0.75px), radial-gradient(#d4af37 0.75px, #F9F3E7 0.75px);
-  background-size: 30px 30px;
-  background-position: 0 0, 15px 15px;
-  background-blend-mode: soft-light;
+/* Subtle traditional floral damask background for warm ivory header and decorative bands */
+.bg-ivory-pattern {
+  background-color: #F7F2E8;
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(197, 164, 109, 0.12) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 0% 0%, rgba(197, 164, 109, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px, 14px 14px;
+  background-position: 0 0, 14px 14px;
 }
 
-/* Subtle gold border styling matching mockup */
+/* Legacy class alias for safety */
+.bg-cream-pattern {
+  background-color: #F7F2E8;
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(197, 164, 109, 0.12) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 0% 0%, rgba(197, 164, 109, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px, 14px 14px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Subtle champagne-gold border styling */
 .gold-card-border {
-  border: 1.5px solid #C99A3A;
-  box-shadow: 0 4px 15px rgba(201, 154, 58, 0.12);
+  border: 1px solid rgba(197, 164, 109, 0.4);
+  box-shadow: 0 4px 18px -2px rgba(197, 164, 109, 0.12);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .gold-card-border:hover {
-  border-color: #E2B859;
-  box-shadow: 0 8px 25px rgba(201, 154, 58, 0.22);
+  border-color: #C5A46D;
+  box-shadow: 0 8px 24px -2px rgba(197, 164, 109, 0.22);
   transform: translateY(-2px);
 }
 
-/* Red button styling */
-.btn-red {
-  background-color: #A90020;
-  color: #ffffff;
+/* Deep burgundy primary button */
+.btn-primary, .btn-red {
+  background-color: #501D2A;
+  color: #FFFFFF;
+  font-weight: 600;
   transition: all 0.25s ease-in-out;
 }
 
-.btn-red:hover {
-  background-color: #8E001A;
-  box-shadow: 0 4px 12px rgba(169, 0, 32, 0.3);
+.btn-primary:hover, .btn-red:hover {
+  background-color: #682B3A;
+  box-shadow: 0 4px 14px rgba(80, 29, 42, 0.25);
 }
 
-/* Gold button styling */
+/* Champagne gold secondary button */
 .btn-gold {
-  background: linear-gradient(135deg, #DFB14F 0%, #C99A3A 100%);
-  color: #1a1a1a;
+  background: linear-gradient(135deg, #D9BE8E 0%, #C5A46D 100%);
+  color: #292321;
   font-weight: 600;
   transition: all 0.25s ease-in-out;
 }
 
 .btn-gold:hover {
-  background: linear-gradient(135deg, #ECD27D 0%, #DFB14F 100%);
-  box-shadow: 0 4px 16px rgba(201, 154, 58, 0.35);
+  background: linear-gradient(135deg, #E6D2A8 0%, #D9BE8E 100%);
+  box-shadow: 0 4px 16px rgba(197, 164, 109, 0.3);
 }
 
 /* Custom Scrollbar */
@@ -80,14 +94,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #F7F2E8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C99A3A;
+  background: #C5A46D;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8E001A;
+  background: #501D2A;
 }

@@ -3,11 +3,9 @@
 import React, { useState } from "react";
 import { Users, Building2, Send, CheckCircle2 } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
-import { useLanguage } from "@/context/LanguageContext";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function RetailWholesale() {
-  const { lang, t } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     businessName: "",
@@ -23,7 +21,6 @@ export function RetailWholesale() {
     e.preventDefault();
     if (!formData.name || !formData.phone) return;
 
-    // Format WhatsApp wholesale message
     const msg = `*Wholesale Enquiry - Rahman Textiles website*%0A%0A` +
       `*Name:* ${encodeURIComponent(formData.name)}%0A` +
       `*Business/Shop Name:* ${encodeURIComponent(formData.businessName || "N/A")}%0A` +
@@ -39,14 +36,25 @@ export function RetailWholesale() {
     setTimeout(() => setSubmitted(false), 8000);
   };
 
+  const interests = [
+    "Sarees",
+    "Women's Clothing",
+    "Men's Clothing",
+    "Wedding Collections",
+    "Kids' Clothing",
+    "Fabrics & Dress Materials",
+    "Wholesale Enquiry",
+    "Other",
+  ];
+
   return (
-    <section id="retail-wholesale" className="py-14 md:py-20 bg-brand-creamWarm/30 border-t border-brand-gold/25">
+    <section id="retail-wholesale" className="py-14 md:py-20 bg-brand-ivory border-t border-brand-gold/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeading
-          tag={t.retailWholesaleTitle}
-          title={t.retailWholesaleTitle}
-          subtitle={t.retailWholesaleSubtitle}
+          tag="Retail & Wholesale"
+          title="Retail & Wholesale Collections"
+          subtitle="Serving individual customers and wholesale buyers with a diverse range of premium textile collections."
         />
 
         {/* 2 Comparison Cards (Retail vs Wholesale) */}
@@ -55,76 +63,76 @@ export function RetailWholesale() {
           {/* Retail Card */}
           <div className="rounded-xl p-6 sm:p-8 bg-white gold-card-border flex flex-col justify-between shadow-sm">
             <div>
-              <div className="w-12 h-12 rounded-full bg-brand-gold/15 text-brand-nav flex items-center justify-center mb-4">
+              <div className="w-12 h-12 rounded-full bg-brand-gold/15 text-brand-burgundy flex items-center justify-center mb-4">
                 <Users className="w-6 h-6" />
               </div>
-              <h3 className="text-xl sm:text-2xl font-serif font-bold text-brand-text mb-2">
-                {t.rw.retailTitle}
+              <h3 className="text-xl sm:text-2xl font-serif font-bold text-brand-burgundy mb-2">
+                Retail Experience
               </h3>
-              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6">
-                {t.rw.retailDesc}
+              <p className="text-xs sm:text-sm text-brand-textMuted leading-relaxed mb-6">
+                For individuals, families, and festival shoppers looking for premium silk sarees, designer salwar materials, men's clothing, and children's collections with personalized assistance.
               </p>
-              <ul className="space-y-2 text-xs sm:text-sm text-gray-700 mb-6">
-                <li className="flex items-center gap-2">
+              <ul className="space-y-2.5 text-xs sm:text-sm text-brand-text mb-6">
+                <li className="flex items-center gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-gold" />
-                  <span>{lang === "ta" ? "நேரடி ஷோரூம் பார்வை & உதவி" : "Personalized showroom shopping"}</span>
+                  <span>Personalized in-showroom shopping and fabric matching</span>
                 </li>
-                <li className="flex items-center gap-2">
+                <li className="flex items-center gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-gold" />
-                  <span>{lang === "ta" ? "அனைத்து குடும்ப உறுப்பினர்களுக்கும் ஆடைகள்" : "Full family collections under one roof"}</span>
+                  <span>Full family collections under one roof</span>
                 </li>
-                <li className="flex items-center gap-2">
+                <li className="flex items-center gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-gold" />
-                  <span>{lang === "ta" ? "விசேஷ திருமண பட்டு புடவைகள்" : "Authentic bridal silk sarees"}</span>
+                  <span>Authentic traditional bridal silk sarees</span>
                 </li>
               </ul>
             </div>
             <div>
               <a
                 href="#quick-enquiry"
-                className="btn-red inline-flex items-center justify-center w-full py-2.5 rounded font-semibold text-xs sm:text-sm"
+                className="btn-primary inline-flex items-center justify-center w-full py-2.5 rounded font-semibold text-xs sm:text-sm shadow"
               >
-                {t.rw.retailCta}
+                Retail Enquiry
               </a>
             </div>
           </div>
 
           {/* Wholesale Card */}
-          <div className="rounded-xl p-6 sm:p-8 bg-white border-2 border-brand-gold flex flex-col justify-between shadow-md relative overflow-hidden">
-            <div className="absolute top-3 right-3 bg-brand-nav text-white text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full tracking-wider">
+          <div className="rounded-xl p-6 sm:p-8 bg-white border-2 border-brand-gold/60 flex flex-col justify-between shadow-md relative overflow-hidden">
+            <div className="absolute top-3 right-3 bg-brand-burgundy text-brand-goldLight text-[10px] font-bold uppercase px-3 py-1 rounded-full tracking-wider">
               Wholesale
             </div>
             <div>
-              <div className="w-12 h-12 rounded-full bg-brand-gold/20 text-[#8E001A] flex items-center justify-center mb-4">
+              <div className="w-12 h-12 rounded-full bg-brand-gold/20 text-brand-burgundy flex items-center justify-center mb-4">
                 <Building2 className="w-6 h-6" />
               </div>
-              <h3 className="text-xl sm:text-2xl font-serif font-bold text-brand-text mb-2">
-                {t.rw.wholesaleTitle}
+              <h3 className="text-xl sm:text-2xl font-serif font-bold text-brand-burgundy mb-2">
+                Wholesale & Bulk Orders
               </h3>
-              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6">
-                {t.rw.wholesaleDesc}
+              <p className="text-xs sm:text-sm text-brand-textMuted leading-relaxed mb-6">
+                For textile retailers, boutique owners, tailoring establishments, and bulk purchasers from Kallakurichi and surrounding districts. High-volume textile supplies, fabrics by the metre, and competitive wholesale pricing.
               </p>
-              <ul className="space-y-2 text-xs sm:text-sm text-gray-700 mb-6">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand-nav" />
-                  <span>{lang === "ta" ? "மீட்டர் முறையில் கிடைக்கும் துணி வகைகள்" : "Fabrics sold by the metre for tailors & designers"}</span>
+              <ul className="space-y-2.5 text-xs sm:text-sm text-brand-text mb-6">
+                <li className="flex items-center gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-burgundy" />
+                  <span>Fabrics sold by the metre for tailors, boutiques & designers</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand-nav" />
-                  <span>{lang === "ta" ? "மொத்த ஆர்டர்களுக்கு சிறப்பு தள்ளுபடி" : "Tiered volume discounts for retailers"}</span>
+                <li className="flex items-center gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-burgundy" />
+                  <span>Tiered wholesale volume pricing for retail shops</span>
                 </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand-nav" />
-                  <span>{lang === "ta" ? "மாவட்டங்கள் முழுவதும் நேரடி சப்ளை" : "Reliable dispatch across Tamil Nadu districts"}</span>
+                <li className="flex items-center gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-burgundy" />
+                  <span>Reliable dispatch and supply across Tamil Nadu</span>
                 </li>
               </ul>
             </div>
             <div>
               <a
                 href="#wholesale-form"
-                className="btn-gold inline-flex items-center justify-center w-full py-2.5 rounded font-bold text-xs sm:text-sm"
+                className="btn-gold inline-flex items-center justify-center w-full py-2.5 rounded font-bold text-xs sm:text-sm shadow"
               >
-                {t.rw.wholesaleCta}
+                Wholesale Enquiry
               </a>
             </div>
           </div>
@@ -134,11 +142,11 @@ export function RetailWholesale() {
         {/* Dedicated Wholesale Enquiry Form */}
         <div id="wholesale-form" className="bg-white rounded-xl p-6 sm:p-8 lg:p-10 gold-card-border shadow-lg max-w-4xl mx-auto">
           <div className="text-center mb-6">
-            <h4 className="text-xl sm:text-2xl font-serif font-bold text-brand-nav">
-              {t.rw.formTitle}
+            <h4 className="text-xl sm:text-2xl font-serif font-bold text-brand-burgundy">
+              Wholesale Enquiry Form
             </h4>
-            <p className="text-xs sm:text-sm text-gray-500 mt-1">
-              {t.rw.formSubtitle}
+            <p className="text-xs sm:text-sm text-brand-textMuted mt-1">
+              Connect with our wholesale desk for catalogs, metre availability & bulk pricing
             </p>
           </div>
 
@@ -146,17 +154,15 @@ export function RetailWholesale() {
             <div className="mb-6 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 flex items-center gap-3">
               <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0" />
               <p className="text-xs sm:text-sm font-medium">
-                {lang === "ta"
-                  ? "உங்கள் மொத்த விற்பனை வினவல் வாட்ஸ்அப்பில் தயார் செய்யப்பட்டுள்ளது!"
-                  : "Your wholesale enquiry has been prepared! WhatsApp is opening to connect with our wholesale team."}
+                Your wholesale enquiry has been prepared! Opening WhatsApp to connect with our wholesale team.
               </p>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
-                {t.rw.name} *
+              <label className="block text-xs font-semibold text-brand-text mb-1">
+                Your Name *
               </label>
               <input
                 type="text"
@@ -164,26 +170,26 @@ export function RetailWholesale() {
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="e.g. Ramesh Kumar"
-                className="w-full px-3.5 py-2.5 rounded border border-gray-300 text-xs focus:outline-none focus:border-brand-nav"
+                className="w-full px-3.5 py-2.5 rounded border border-brand-beige text-xs focus:outline-none focus:border-brand-burgundy bg-brand-ivory/30"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
-                {t.rw.businessName}
+              <label className="block text-xs font-semibold text-brand-text mb-1">
+                Business / Shop Name
               </label>
               <input
                 type="text"
                 value={formData.businessName}
                 onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
                 placeholder="e.g. Kumar Textiles / Boutique"
-                className="w-full px-3.5 py-2.5 rounded border border-gray-300 text-xs focus:outline-none focus:border-brand-nav"
+                className="w-full px-3.5 py-2.5 rounded border border-brand-beige text-xs focus:outline-none focus:border-brand-burgundy bg-brand-ivory/30"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
-                {t.rw.phone} *
+              <label className="block text-xs font-semibold text-brand-text mb-1">
+                Phone Number *
               </label>
               <input
                 type="tel"
@@ -191,33 +197,33 @@ export function RetailWholesale() {
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 placeholder="+91 98765 43210"
-                className="w-full px-3.5 py-2.5 rounded border border-gray-300 text-xs focus:outline-none focus:border-brand-nav"
+                className="w-full px-3.5 py-2.5 rounded border border-brand-beige text-xs focus:outline-none focus:border-brand-burgundy bg-brand-ivory/30"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
-                {t.rw.cityDistrict}
+              <label className="block text-xs font-semibold text-brand-text mb-1">
+                City / District
               </label>
               <input
                 type="text"
                 value={formData.cityDistrict}
                 onChange={(e) => setFormData({ ...formData, cityDistrict: e.target.value })}
                 placeholder="e.g. Kallakurichi / Salem / Villupuram"
-                className="w-full px-3.5 py-2.5 rounded border border-gray-300 text-xs focus:outline-none focus:border-brand-nav"
+                className="w-full px-3.5 py-2.5 rounded border border-brand-beige text-xs focus:outline-none focus:border-brand-burgundy bg-brand-ivory/30"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
-                {t.rw.productInterest}
+              <label className="block text-xs font-semibold text-brand-text mb-1">
+                Product Interest
               </label>
               <select
                 value={formData.productInterest}
                 onChange={(e) => setFormData({ ...formData, productInterest: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded border border-gray-300 text-xs focus:outline-none focus:border-brand-nav bg-white"
+                className="w-full px-3.5 py-2.5 rounded border border-brand-beige text-xs focus:outline-none focus:border-brand-burgundy bg-white text-brand-text"
               >
-                {t.interests.map((opt, i) => (
+                {interests.map((opt, i) => (
                   <option key={i} value={opt}>
                     {opt}
                   </option>
@@ -226,38 +232,38 @@ export function RetailWholesale() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
-                {t.rw.approxQuantity}
+              <label className="block text-xs font-semibold text-brand-text mb-1">
+                Approximate Quantity
               </label>
               <input
                 type="text"
                 value={formData.approxQuantity}
                 onChange={(e) => setFormData({ ...formData, approxQuantity: e.target.value })}
                 placeholder="e.g. 100 metres / 50 sarees"
-                className="w-full px-3.5 py-2.5 rounded border border-gray-300 text-xs focus:outline-none focus:border-brand-nav"
+                className="w-full px-3.5 py-2.5 rounded border border-brand-beige text-xs focus:outline-none focus:border-brand-burgundy bg-brand-ivory/30"
               />
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
-                {t.rw.message}
+              <label className="block text-xs font-semibold text-brand-text mb-1">
+                Message / Specific Requirements
               </label>
               <textarea
                 rows={3}
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 placeholder="Tell us your specific requirement or fabric specifications..."
-                className="w-full px-3.5 py-2 rounded border border-gray-300 text-xs focus:outline-none focus:border-brand-nav resize-none"
+                className="w-full px-3.5 py-2 rounded border border-brand-beige text-xs focus:outline-none focus:border-brand-burgundy bg-brand-ivory/30 resize-none"
               />
             </div>
 
             <div className="md:col-span-2 mt-2">
               <button
                 type="submit"
-                className="btn-red w-full py-3 rounded font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow"
+                className="btn-primary w-full py-3 rounded font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow"
               >
                 <Send className="w-4 h-4" />
-                <span>{t.rw.submit}</span>
+                <span>Submit Wholesale Enquiry via WhatsApp</span>
               </button>
             </div>
           </form>

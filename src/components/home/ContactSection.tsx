@@ -1,12 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, MapPin, Send, CheckCircle2, Facebook, Instagram, Youtube, Twitter, Phone } from "lucide-react";
+import { Mail, MapPin, Send, CheckCircle2, Facebook, Instagram, Youtube, Twitter } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
-import { useLanguage } from "@/context/LanguageContext";
 
 export function ContactSection() {
-  const { lang, t } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -30,56 +28,67 @@ export function ContactSection() {
     setTimeout(() => setSubmitted(false), 8000);
   };
 
+  const interests = [
+    "Sarees",
+    "Women's Clothing",
+    "Men's Clothing",
+    "Wedding Collections",
+    "Kids' Clothing",
+    "Fabrics & Dress Materials",
+    "Wholesale Enquiry",
+    "Other",
+  ];
+
   return (
-    <section id="contact-us" className="py-12 md:py-16 bg-white border-t border-gray-100">
+    <section id="contact-us" className="py-12 md:py-16 bg-white border-t border-brand-beige/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* 3 Blocks Row matching reference screenshot */}
+        {/* 3 Blocks Row matching reference layout */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
           
           {/* Block 1: Get in Touch */}
-          <div className="rounded-xl p-6 bg-brand-creamWarm/40 border border-brand-gold/30 shadow-sm flex flex-col justify-between text-left">
+          <div className="rounded-xl p-6 bg-brand-ivory border border-brand-gold/30 shadow-sm flex flex-col justify-between text-left">
             <div>
-              <div className="w-10 h-10 rounded-full bg-brand-gold/15 text-brand-nav flex items-center justify-center mb-4">
-                <Mail className="w-5 h-5" />
+              <div className="w-10 h-10 rounded-full bg-brand-gold/15 text-brand-burgundy flex items-center justify-center mb-4">
+                <Mail className="w-5 h-5 text-brand-burgundy" />
               </div>
-              <h3 className="text-lg font-serif font-bold text-brand-text mb-2">
-                {t.contactRow.getInTouch}
+              <h3 className="text-lg font-serif font-bold text-brand-burgundy mb-2">
+                Get in Touch
               </h3>
-              <p className="text-xs text-gray-600 leading-relaxed mb-4">
-                {t.contactRow.getInTouchDesc}
+              <p className="text-xs text-brand-textMuted leading-relaxed mb-4">
+                We are here to help you with all your textile, saree and custom fabric requirements.
               </p>
               
-              <div className="space-y-1.5 text-xs text-gray-700 mb-6">
-                <p className="font-semibold">{BUSINESS_CONFIG.phoneDisplay}</p>
-                <p className="text-gray-500">{BUSINESS_CONFIG.email}</p>
+              <div className="space-y-1.5 text-xs text-brand-text mb-6">
+                <p className="font-semibold text-brand-text">{BUSINESS_CONFIG.phoneDisplay}</p>
+                <p className="text-brand-textMuted">{BUSINESS_CONFIG.email}</p>
               </div>
             </div>
 
             <div>
               <a
                 href={`tel:${BUSINESS_CONFIG.phone}`}
-                className="btn-red inline-flex items-center justify-center w-full py-2.5 rounded text-xs font-semibold shadow"
+                className="btn-primary inline-flex items-center justify-center w-full py-2.5 rounded text-xs font-semibold shadow"
               >
-                {t.contactRow.contactUsBtn}
+                Contact Us
               </a>
             </div>
           </div>
 
           {/* Block 2: Visit Our Store */}
-          <div id="store-locator" className="rounded-xl p-6 bg-brand-creamWarm/40 border border-brand-gold/30 shadow-sm flex flex-col justify-between text-left">
+          <div id="store-locator" className="rounded-xl p-6 bg-brand-ivory border border-brand-gold/30 shadow-sm flex flex-col justify-between text-left">
             <div>
-              <div className="w-10 h-10 rounded-full bg-brand-gold/15 text-brand-nav flex items-center justify-center mb-4">
-                <MapPin className="w-5 h-5" />
+              <div className="w-10 h-10 rounded-full bg-brand-gold/15 text-brand-burgundy flex items-center justify-center mb-4">
+                <MapPin className="w-5 h-5 text-brand-burgundy" />
               </div>
-              <h3 className="text-lg font-serif font-bold text-brand-text mb-2">
-                {t.contactRow.visitStore}
+              <h3 className="text-lg font-serif font-bold text-brand-burgundy mb-2">
+                Visit Our Store
               </h3>
-              <p className="text-xs text-gray-700 leading-relaxed font-medium mb-1">
+              <p className="text-xs text-brand-text leading-relaxed font-semibold mb-1">
                 {BUSINESS_CONFIG.name}
               </p>
-              <p className="text-xs text-gray-600 leading-relaxed mb-6">
-                {t.contactRow.visitStoreAddress}
+              <p className="text-xs text-brand-textMuted leading-relaxed mb-6">
+                Kallakurichi, Tamil Nadu – 606202, India
               </p>
             </div>
 
@@ -90,7 +99,7 @@ export function ContactSection() {
                 rel="noopener noreferrer"
                 className="btn-gold inline-flex items-center justify-center w-full py-2.5 rounded text-xs font-bold shadow mb-4"
               >
-                {t.contactRow.getDirections}
+                Get Directions
               </a>
 
               {/* Social icons row underneath */}
@@ -99,7 +108,7 @@ export function ContactSection() {
                   href={BUSINESS_CONFIG.socialLinks.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-7 h-7 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-600 hover:text-brand-nav"
+                  className="w-7 h-7 rounded-full bg-white shadow-sm flex items-center justify-center text-brand-burgundy hover:bg-brand-burgundy hover:text-white transition-all"
                   aria-label="Facebook"
                 >
                   <Facebook className="w-3.5 h-3.5" />
@@ -108,7 +117,7 @@ export function ContactSection() {
                   href={BUSINESS_CONFIG.socialLinks.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-7 h-7 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-600 hover:text-brand-nav"
+                  className="w-7 h-7 rounded-full bg-white shadow-sm flex items-center justify-center text-brand-burgundy hover:bg-brand-burgundy hover:text-white transition-all"
                   aria-label="Instagram"
                 >
                   <Instagram className="w-3.5 h-3.5" />
@@ -117,7 +126,7 @@ export function ContactSection() {
                   href={BUSINESS_CONFIG.socialLinks.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-7 h-7 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-600 hover:text-brand-nav"
+                  className="w-7 h-7 rounded-full bg-white shadow-sm flex items-center justify-center text-brand-burgundy hover:bg-brand-burgundy hover:text-white transition-all"
                   aria-label="YouTube"
                 >
                   <Youtube className="w-3.5 h-3.5" />
@@ -126,7 +135,7 @@ export function ContactSection() {
                   href={BUSINESS_CONFIG.socialLinks.twitter}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-7 h-7 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-600 hover:text-brand-nav"
+                  className="w-7 h-7 rounded-full bg-white shadow-sm flex items-center justify-center text-brand-burgundy hover:bg-brand-burgundy hover:text-white transition-all"
                   aria-label="X Twitter"
                 >
                   <Twitter className="w-3.5 h-3.5" />
@@ -136,21 +145,19 @@ export function ContactSection() {
           </div>
 
           {/* Block 3: Quick Enquiry Form */}
-          <div id="quick-enquiry" className="rounded-xl p-6 bg-brand-creamWarm/40 border border-brand-gold/30 shadow-sm flex flex-col justify-between text-left">
+          <div id="quick-enquiry" className="rounded-xl p-6 bg-brand-ivory border border-brand-gold/30 shadow-sm flex flex-col justify-between text-left">
             <div>
-              <h3 className="text-lg font-serif font-bold text-brand-text mb-1">
-                {t.contactRow.quickEnquiry}
+              <h3 className="text-lg font-serif font-bold text-brand-burgundy mb-1">
+                Quick Enquiry
               </h3>
-              <p className="text-[11px] text-gray-500 mb-4">
-                {lang === "ta"
-                  ? "விவரங்களை நிரப்பினால் வாட்ஸ்அப்பில் நேரடியாக தொடர்பு கொள்ளலாம்."
-                  : "Fill details to chat directly with our sales desk on WhatsApp."}
+              <p className="text-[11px] text-brand-textMuted mb-4">
+                Fill details to connect directly with our sales team on WhatsApp.
               </p>
 
               {submitted && (
                 <div className="mb-3 p-2.5 rounded bg-green-50 border border-green-200 text-green-800 text-xs flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" />
-                  <span>Enquiry submitted to WhatsApp!</span>
+                  <span>Enquiry formatted! Opening WhatsApp...</span>
                 </div>
               )}
 
@@ -160,8 +167,8 @@ export function ContactSection() {
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder={t.contactRow.namePlaceholder}
-                  className="w-full px-3 py-2 rounded border border-gray-300 text-xs focus:outline-none focus:border-brand-nav bg-white"
+                  placeholder="Your Name"
+                  className="w-full px-3.5 py-2.5 rounded border border-brand-beige text-xs focus:outline-none focus:border-brand-burgundy bg-white text-brand-text"
                 />
 
                 <input
@@ -169,16 +176,16 @@ export function ContactSection() {
                   required
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder={t.contactRow.phonePlaceholder}
-                  className="w-full px-3 py-2 rounded border border-gray-300 text-xs focus:outline-none focus:border-brand-nav bg-white"
+                  placeholder="Phone Number"
+                  className="w-full px-3.5 py-2.5 rounded border border-brand-beige text-xs focus:outline-none focus:border-brand-burgundy bg-white text-brand-text"
                 />
 
                 <select
                   value={formData.interest}
                   onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
-                  className="w-full px-3 py-2 rounded border border-gray-300 text-xs focus:outline-none focus:border-brand-nav bg-white text-gray-700"
+                  className="w-full px-3.5 py-2.5 rounded border border-brand-beige text-xs focus:outline-none focus:border-brand-burgundy bg-white text-brand-text"
                 >
-                  {t.interests.map((opt, i) => (
+                  {interests.map((opt, i) => (
                     <option key={i} value={opt}>
                       {opt}
                     </option>
@@ -187,10 +194,10 @@ export function ContactSection() {
 
                 <button
                   type="submit"
-                  className="btn-red w-full py-2.5 rounded text-xs font-bold tracking-wide shadow flex items-center justify-center gap-2 transition-transform active:scale-95 mt-2"
+                  className="btn-primary w-full py-2.5 rounded text-xs font-bold tracking-wide shadow flex items-center justify-center gap-2 transition-transform active:scale-95 mt-2"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  <span>{t.contactRow.sendEnquiryBtn}</span>
+                  <span>Send Enquiry</span>
                 </button>
               </form>
             </div>

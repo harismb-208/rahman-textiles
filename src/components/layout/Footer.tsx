@@ -5,13 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Phone, Mail, Clock, MapPin, MessageCircle, Facebook, Instagram, Youtube, Twitter } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
-import { useLanguage } from "@/context/LanguageContext";
 
 export function Footer() {
-  const { lang, t } = useLanguage();
-
   return (
-    <footer className="bg-[#171717] text-white pt-14 pb-8 border-t-2 border-brand-gold">
+    <footer className="bg-brand-dark text-white pt-14 pb-8 border-t-2 border-brand-gold">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main 4-Column Footer Grid */}
@@ -28,47 +25,52 @@ export function Footer() {
               />
             </div>
             <p className="text-xs text-gray-400 leading-relaxed">
-              {t.footer.desc}
+              Kallakurichi's premier showroom for traditional silk sarees, family collections, wedding attire, and wholesale fabrics sold by the metre.
             </p>
             <p className="text-[11px] text-brand-gold tracking-widest uppercase font-semibold">
-              {t.footer.tagline}
+              YOUR CLOTHING DESTINATION
             </p>
           </div>
 
           {/* Column 2: Quick Links */}
           <div>
             <h4 className="text-sm font-serif font-bold text-brand-goldLight uppercase tracking-wider mb-4">
-              {t.footer.quickLinks}
+              Quick Links
             </h4>
             <ul className="space-y-2.5 text-xs text-gray-300">
               <li>
                 <Link href="/" className="hover:text-brand-gold transition-colors">
-                  {t.nav.home}
+                  Home
                 </Link>
               </li>
               <li>
                 <a href="#sarees-section" className="hover:text-brand-gold transition-colors">
-                  {t.nav.products}
+                  Products
                 </a>
               </li>
               <li>
                 <a href="#retail-wholesale" className="hover:text-brand-gold transition-colors">
-                  {t.nav.retailWholesale}
+                  Retail & Wholesale
                 </a>
               </li>
               <li>
                 <a href="#testimonials" className="hover:text-brand-gold transition-colors">
-                  {t.nav.testimonials}
+                  Testimonials
+                </a>
+              </li>
+              <li>
+                <a href="#store-locator" className="hover:text-brand-gold transition-colors">
+                  Store Locator
                 </a>
               </li>
               <li>
                 <a href="#about-us" className="hover:text-brand-gold transition-colors">
-                  {t.nav.aboutUs}
+                  About Us
                 </a>
               </li>
               <li>
                 <a href="#contact-us" className="hover:text-brand-gold transition-colors">
-                  {t.nav.contactUs}
+                  Contact Us
                 </a>
               </li>
             </ul>
@@ -77,7 +79,7 @@ export function Footer() {
           {/* Column 3: Contact Us */}
           <div>
             <h4 className="text-sm font-serif font-bold text-brand-goldLight uppercase tracking-wider mb-4">
-              {t.footer.contactInfo}
+              Contact Us
             </h4>
             <div className="space-y-3 text-xs text-gray-300">
               <a
@@ -99,9 +101,7 @@ export function Footer() {
               <div className="flex items-start gap-2.5">
                 <Clock className="w-4 h-4 text-brand-gold shrink-0 mt-0.5" />
                 <span>
-                  {lang === "ta"
-                    ? `${BUSINESS_CONFIG.openingHours.daysTa}: ${BUSINESS_CONFIG.openingHours.timingTa}`
-                    : `${BUSINESS_CONFIG.openingHours.days}: ${BUSINESS_CONFIG.openingHours.timing}`}
+                  {BUSINESS_CONFIG.openingHours.days}: {BUSINESS_CONFIG.openingHours.timing}
                 </span>
               </div>
 
@@ -111,7 +111,7 @@ export function Footer() {
                   href={BUSINESS_CONFIG.socialLinks.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-brand-nav flex items-center justify-center text-gray-300 hover:text-white transition-all"
+                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-brand-burgundy flex items-center justify-center text-gray-300 hover:text-white transition-all"
                   aria-label="Facebook"
                 >
                   <Facebook className="w-3.5 h-3.5" />
@@ -120,7 +120,7 @@ export function Footer() {
                   href={BUSINESS_CONFIG.socialLinks.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-brand-nav flex items-center justify-center text-gray-300 hover:text-white transition-all"
+                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-brand-burgundy flex items-center justify-center text-gray-300 hover:text-white transition-all"
                   aria-label="Instagram"
                 >
                   <Instagram className="w-3.5 h-3.5" />
@@ -129,7 +129,7 @@ export function Footer() {
                   href={BUSINESS_CONFIG.socialLinks.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-brand-nav flex items-center justify-center text-gray-300 hover:text-white transition-all"
+                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-brand-burgundy flex items-center justify-center text-gray-300 hover:text-white transition-all"
                   aria-label="YouTube"
                 >
                   <Youtube className="w-3.5 h-3.5" />
@@ -138,7 +138,7 @@ export function Footer() {
                   href={BUSINESS_CONFIG.socialLinks.twitter}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-brand-nav flex items-center justify-center text-gray-300 hover:text-white transition-all"
+                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-brand-burgundy flex items-center justify-center text-gray-300 hover:text-white transition-all"
                   aria-label="X Twitter"
                 >
                   <Twitter className="w-3.5 h-3.5" />
@@ -150,13 +150,13 @@ export function Footer() {
           {/* Column 4: Store Location & Follow Us WhatsApp */}
           <div>
             <h4 className="text-sm font-serif font-bold text-brand-goldLight uppercase tracking-wider mb-4">
-              {t.footer.followUs}
+              Follow Us
             </h4>
             <p className="text-xs text-gray-400 mb-4">
-              {t.footer.followUsDesc}
+              Stay connected for the latest saree collections, festival arrivals, and wholesale updates.
             </p>
 
-            {/* WhatsApp Green Pill CTA matching reference */}
+            {/* WhatsApp Green Pill CTA */}
             <a
               href={`https://wa.me/${BUSINESS_CONFIG.whatsapp}?text=Hello%20Rahman%20Textiles,%20I%20am%20contacting%20you%20from%20your%20website`}
               target="_blank"
@@ -164,7 +164,7 @@ export function Footer() {
               className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#25D366] text-white font-semibold text-xs shadow-md hover:bg-[#20ba59] transition-all hover:scale-[1.02]"
             >
               <MessageCircle className="w-4 h-4 fill-white" />
-              <span>{t.chatOnWhatsApp}</span>
+              <span>Chat with us on WhatsApp</span>
             </a>
 
             <div className="mt-5 text-xs text-gray-400 flex items-start gap-2">
@@ -177,8 +177,8 @@ export function Footer() {
 
         {/* Bottom Credits & Copyright */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-2">
-          <p>{t.footer.copyright}</p>
-          <p className="text-brand-gold/80 italic">{t.footer.designedFor}</p>
+          <p>© 2025 Rahman Textiles. All Rights Reserved.</p>
+          <p className="text-brand-gold/80 italic font-serif">Designed for elegance. Built for you.</p>
         </div>
 
       </div>

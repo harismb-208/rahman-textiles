@@ -4,10 +4,8 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { HERO_SLIDES } from "@/config/business";
-import { useLanguage } from "@/context/LanguageContext";
 
 export function HeroSlider() {
-  const { lang } = useLanguage();
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
@@ -28,9 +26,9 @@ export function HeroSlider() {
   const slide = HERO_SLIDES[currentSlide];
 
   return (
-    <div className="relative w-full h-[360px] sm:h-[440px] md:h-[500px] lg:h-[560px] bg-brand-dark overflow-hidden select-none">
+    <div className="relative w-full h-[400px] sm:h-[460px] md:h-[520px] lg:h-[580px] bg-brand-dark overflow-hidden select-none">
       
-      {/* Background Slides */}
+      {/* Background Slides with Clean, High-Resolution Photography */}
       {HERO_SLIDES.map((item, index) => (
         <div
           key={item.id}
@@ -40,13 +38,13 @@ export function HeroSlider() {
         >
           <Image
             src={item.image}
-            alt="Rahman Textiles Hero Showcase"
+            alt="Rahman Textiles Silk Saree Showcase"
             fill
             priority={index === 0}
-            className="object-cover object-center"
+            className="object-cover object-right md:object-center"
           />
-          {/* Subtle dark gradient overlay to ensure text contrast while retaining rich imagery */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
+          {/* Subtle balanced gradient overlay for maximum readability and rich warmth */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
         </div>
       ))}
 
@@ -56,34 +54,34 @@ export function HeroSlider() {
           
           {/* Subtitle / Script style */}
           <p className="font-serif italic text-2xl sm:text-3xl md:text-4xl text-brand-goldLight mb-2 tracking-wide drop-shadow">
-            {lang === "ta" ? slide.subtitleTa : slide.subtitle}
+            {slide.subtitle}
           </p>
 
           {/* Main Title */}
-          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-serif font-bold leading-tight mb-3 text-white drop-shadow-md">
-            {lang === "ta" ? slide.titleTa : slide.title}
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold leading-tight mb-3 text-white drop-shadow-md">
+            {slide.title}
           </h1>
 
           {/* Category line */}
-          <p className="text-xs sm:text-sm font-semibold tracking-widest text-brand-goldLight uppercase mb-6 drop-shadow">
-            {lang === "ta" ? slide.categoryLineTa : slide.categoryLine}
+          <p className="text-xs sm:text-sm font-semibold tracking-widest text-brand-gold uppercase mb-7 drop-shadow">
+            {slide.categoryLine}
           </p>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3.5">
+          <div className="flex flex-wrap items-center gap-4">
             <a
               href="#sarees-section"
               className="btn-gold inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-lg transition-transform active:scale-95"
             >
-              <span>{lang === "ta" ? slide.ctaPrimaryTa : slide.ctaPrimary}</span>
+              <span>{slide.ctaPrimary}</span>
               <ArrowRight className="w-4 h-4" />
             </a>
 
             <a
               href="#retail-wholesale"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white border border-white/60 hover:bg-white/15 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white border border-white/50 hover:bg-white/15 transition-all"
             >
-              <span>{lang === "ta" ? slide.ctaSecondaryTa : slide.ctaSecondary}</span>
+              <span>{slide.ctaSecondary}</span>
             </a>
           </div>
 
@@ -93,30 +91,30 @@ export function HeroSlider() {
       {/* Left Slider Arrow */}
       <button
         onClick={prevSlide}
-        className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-[#A90020] text-white flex items-center justify-center transition-all border border-white/30 backdrop-blur-sm"
+        className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-brand-burgundy text-white flex items-center justify-center transition-all border border-brand-gold/40 backdrop-blur-sm"
         aria-label="Previous slide"
       >
-        <ChevronLeft className="w-5 h-5" />
+        <ChevronLeft className="w-5 h-5 text-brand-goldLight" />
       </button>
 
       {/* Right Slider Arrow */}
       <button
         onClick={nextSlide}
-        className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-[#A90020] text-white flex items-center justify-center transition-all border border-white/30 backdrop-blur-sm"
+        className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-brand-burgundy text-white flex items-center justify-center transition-all border border-brand-gold/40 backdrop-blur-sm"
         aria-label="Next slide"
       >
-        <ChevronRight className="w-5 h-5" />
+        <ChevronRight className="w-5 h-5 text-brand-goldLight" />
       </button>
 
       {/* Slide Indicators / Dots */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
         {HERO_SLIDES.map((_, idx) => (
           <button
             key={idx}
             onClick={() => setCurrentSlide(idx)}
-            className={`transition-all rounded-full ${
+            className={`transition-all duration-300 rounded-full ${
               idx === currentSlide
-                ? "w-6 h-2 bg-brand-gold"
+                ? "w-7 h-2 bg-brand-gold"
                 : "w-2 h-2 bg-white/50 hover:bg-white"
             }`}
             aria-label={`Go to slide ${idx + 1}`}

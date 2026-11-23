@@ -1,9 +1,6 @@
-export type Language = 'en' | 'ta';
-
 export interface BusinessConfig {
   name: string;
   tagline: string;
-  taglineTa: string;
   phone: string;
   phoneDisplay: string;
   whatsapp: string;
@@ -22,8 +19,6 @@ export interface BusinessConfig {
   openingHours: {
     days: string;
     timing: string;
-    daysTa: string;
-    timingTa: string;
   };
   socialLinks: {
     facebook: string;
@@ -31,13 +26,9 @@ export interface BusinessConfig {
     youtube: string;
     twitter: string;
   };
-  description: {
-    en: string;
-    ta: string;
-  };
+  description: string;
   badges: Array<{
     title: string;
-    titleTa: string;
     icon: string;
   }>;
 }
@@ -45,19 +36,15 @@ export interface BusinessConfig {
 export interface CollectionItem {
   id: string;
   title: string;
-  titleTa: string;
   description: string;
-  descriptionTa: string;
   image: string;
   category: string;
   badge?: string;
-  badgeTa?: string;
 }
 
 export interface VideoItem {
   id: string;
   title: string;
-  titleTa: string;
   category: string;
   thumbnail: string;
   youtubeId?: string;
@@ -67,9 +54,7 @@ export interface TestimonialItem {
   id: string;
   name: string;
   role: string;
-  roleTa: string;
   content: string;
-  contentTa: string;
   rating: number;
   avatar: string;
   location: string;
