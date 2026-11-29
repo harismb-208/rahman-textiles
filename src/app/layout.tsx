@@ -18,10 +18,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rahmantextiles.in"),
-  title: "Rahman Textiles | Premier Saree & Textile Showroom in Kallakurichi",
+  metadataBase: new URL("https://rahman-textiles.vercel.app"),
+  title: "Rahman Textiles | Tradition Woven Into Every Choice — Kallakurichi",
   description:
-    "Rahman Textiles is Kallakurichi's premier textile and saree destination. Discover authentic Kanchipuram silk sarees, wedding bridal collections, women's & men's wear, and premium fabrics sold by the metre. Retail & Wholesale.",
+    "Explore sarees, fabrics and clothing for every occasion. Discover a wide selection for retail and wholesale at Rahman Textiles, Kallakurichi, Tamil Nadu.",
   keywords: [
     "Saree shop in Kallakurichi",
     "Textile shop in Kallakurichi",
@@ -36,11 +36,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://rahmantextiles.in",
+    url: "https://rahman-textiles.vercel.app",
     siteName: "Rahman Textiles",
-    title: "Rahman Textiles | Your Clothing Destination - Kallakurichi",
+    title: "Rahman Textiles | Tradition Woven Into Every Choice — Kallakurichi",
     description:
-      "Explore exquisite traditional silk sarees, wedding attire, fabrics by the metre, and readymade family collections in Kallakurichi.",
+      "Explore sarees, fabrics and clothing for every occasion. Discover a wide selection for retail and wholesale at Rahman Textiles, Kallakurichi.",
     images: [
       {
         url: "/images/banners/hero-01.jpg",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Rahman Textiles | Kallakurichi",
     description:
-      "Premier Saree, Fabric, and Family Textile Showroom in Kallakurichi, Tamil Nadu.",
+      "Tradition woven into every choice. Saree, fabric, and family textile showroom in Kallakurichi, Tamil Nadu.",
     images: ["/images/banners/hero-01.jpg"],
   },
   robots: {
@@ -72,9 +72,9 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "ClothingStore",
     name: BUSINESS_CONFIG.name,
-    image: "https://rahmantextiles.in/images/logo/rahman-logo.png",
-    "@id": "https://rahmantextiles.in/#store",
-    url: "https://rahmantextiles.in",
+    image: "https://rahman-textiles.vercel.app/images/logo/rahman-logo.png",
+    "@id": "https://rahman-textiles.vercel.app/#store",
+    url: "https://rahman-textiles.vercel.app",
     telephone: BUSINESS_CONFIG.phoneDisplay,
     priceRange: "₹₹",
     address: {

@@ -1,18 +1,17 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight, MapPin, MessageCircle, Check } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { TESTIMONIALS_DATA } from "@/config/business";
+import { BUSINESS_CONFIG } from "@/config/business";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function AboutSection() {
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const aboutImageRef = useRef<HTMLDivElement>(null);
-  const aboutTextRef = useRef<HTMLDivElement>(null);
-  const testimonialCardRef = useRef<HTMLDivElement>(null);
+  const leftColRef = useRef<HTMLDivElement>(null);
+  const rightColRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -22,11 +21,10 @@ export function AboutSection() {
     if (prefersReducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Image reveals from left
-      if (aboutImageRef.current) {
+      if (leftColRef.current) {
         gsap.fromTo(
-          aboutImageRef.current,
-          { opacity: 0, x: -45 },
+          leftColRef.current,
+          { opacity: 0, x: -35 },
           {
             opacity: 1,
             x: 0,
@@ -41,11 +39,10 @@ export function AboutSection() {
         );
       }
 
-      // About text reveals from right
-      if (aboutTextRef.current) {
+      if (rightColRef.current) {
         gsap.fromTo(
-          aboutTextRef.current,
-          { opacity: 0, x: 45 },
+          rightColRef.current,
+          { opacity: 0, x: 35 },
           {
             opacity: 1,
             x: 0,
@@ -54,25 +51,6 @@ export function AboutSection() {
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top 80%",
-              once: true,
-            },
-          }
-        );
-      }
-
-      // Testimonial card reveals smoothly from bottom
-      if (testimonialCardRef.current) {
-        gsap.fromTo(
-          testimonialCardRef.current,
-          { opacity: 0, y: 35 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.85,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: testimonialCardRef.current,
-              start: "top 85%",
               once: true,
             },
           }
@@ -83,107 +61,112 @@ export function AboutSection() {
     return () => ctx.revert();
   }, []);
 
-  const testimonial = TESTIMONIALS_DATA[activeTestimonial];
+  const highlights = [
+    "Extensive variety of traditional silk, bridal, cotton and party wear sarees",
+    "Unstitched dress materials and fabrics sold by the metre for tailoring",
+    "Men's dhotis, wedding kurtas, and festive children's clothing",
+    "Welcoming showroom shopping experience with personal customer care",
+    "Dedicated wholesale enquiry and bulk supply desk for retailers",
+  ];
 
   return (
-    <section ref={sectionRef} id="about-us" className="py-12 md:py-16 bg-white overflow-hidden">
+    <section ref={sectionRef} id="about-us" className="py-14 md:py-20 bg-brand-ivory overflow-hidden border-t border-brand-gold/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        <SectionHeading
+          tag="About Rahman Textiles"
+          title="A Destination for Quality Textiles in Kallakurichi"
+        />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
-          {/* Left Block: About Rahman Textiles (7 Cols) */}
-          <div className="lg:col-span-7 bg-brand-ivory rounded-xl p-5 sm:p-6 lg:p-8 border border-brand-gold/30 shadow-sm flex flex-col md:flex-row gap-6 items-center">
-            
-            {/* Real Shop Interior Photo reveals from left */}
-            <div
-              ref={aboutImageRef}
-              className="relative w-full md:w-5/12 aspect-[4/3] rounded-lg overflow-hidden gold-card-border shrink-0 shadow-md group"
-            >
+          {/* Left Column: Authentic Showroom Gallery (Dual Real Photos) */}
+          <div ref={leftColRef} className="lg:col-span-6 space-y-4">
+            <div className="relative aspect-[16/10] rounded-xl overflow-hidden gold-card-border shadow-md group">
               <Image
                 src="/images/shop/interior-01.jpg"
-                alt="Rahman Textiles Kallakurichi Showroom Interior"
+                alt="Rahman Textiles Showroom Saree Counters, Kallakurichi"
                 fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-            </div>
-
-            {/* Content reveals from right */}
-            <div ref={aboutTextRef} className="flex-1 text-left">
-              <h3 className="text-xl sm:text-2xl font-serif font-bold text-brand-burgundy mb-2.5">
-                About Rahman Textiles
-              </h3>
-              <p className="text-xs sm:text-sm text-brand-text leading-relaxed mb-3">
-                Rahman Textiles is a trusted destination for quality textiles in Kallakurichi, offering a wide range of sarees, fabrics and ready-made clothing. We serve both individual customers and wholesale buyers with variety, quality and customer care.
-              </p>
-              <p className="text-xs text-brand-textMuted leading-relaxed mb-5 hidden sm:block">
-                Whether you are looking for timeless bridal silks, festive attire for the family, or unstitched fabrics sold by the metre for custom tailoring, our showroom is committed to providing genuine value and warm hospitality.
-              </p>
-              <div>
-                <a
-                  href="#store-locator"
-                  className="btn-gold inline-flex items-center gap-2 px-5 py-2.5 rounded text-xs font-bold tracking-wide shadow-sm transition-all duration-300 hover:scale-105 active:scale-95"
-                >
-                  <span>Know More</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
+              <div className="absolute bottom-3 left-3 bg-brand-dark/85 backdrop-blur-sm text-white text-[11px] font-medium px-3 py-1 rounded-full border border-brand-gold/30">
+                Showroom Interior · Saree Counters
               </div>
             </div>
 
+            <div className="grid grid-cols-2 gap-4">
+              <div className="relative aspect-[4/3] rounded-lg overflow-hidden gold-card-border shadow-sm group">
+                <Image
+                  src="/images/shop/interior-02.jpg"
+                  alt="Rahman Textiles Central Showroom Aisle, Kallakurichi"
+                  fill
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="absolute bottom-2 left-2 bg-brand-dark/85 text-white text-[10px] font-medium px-2 py-0.5 rounded border border-brand-gold/30">
+                  Central Aisle & Fabrics
+                </div>
+              </div>
+
+              <div className="p-4 rounded-lg bg-white border border-brand-gold/30 shadow-sm flex flex-col justify-center text-left">
+                <p className="text-xs uppercase font-bold tracking-wider text-brand-gold mb-1">
+                  Location
+                </p>
+                <p className="text-xs font-semibold text-brand-burgundy leading-tight">
+                  Main Road, Kallakurichi
+                </p>
+                <p className="text-[11px] text-brand-textMuted mt-1">
+                  Open 7 Days a Week <br />
+                  {BUSINESS_CONFIG.openingHours.timing}
+                </p>
+              </div>
+            </div>
           </div>
 
-          {/* Right Block: Testimonials reveals smoothly (5 Cols) */}
-          <div
-            ref={testimonialCardRef}
-            id="testimonials"
-            className="lg:col-span-5 bg-brand-ivory rounded-xl p-5 sm:p-6 lg:p-8 border border-brand-gold/30 shadow-sm flex flex-col justify-between transition-all duration-400 hover:shadow-lg"
-          >
-            <div>
-              <h3 className="text-lg sm:text-xl font-serif font-bold text-brand-burgundy mb-4 text-left">
-                What Our Customers Say
-              </h3>
+          {/* Right Column: Genuine Credible Content */}
+          <div ref={rightColRef} className="lg:col-span-6 text-left space-y-5">
+            <h3 className="text-2xl sm:text-3xl font-serif font-bold text-brand-burgundy leading-snug">
+              Serving Individual Shoppers & Wholesale Buyers with Care
+            </h3>
 
-              <div className="flex items-center gap-1 text-brand-gold mb-3">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-brand-gold text-brand-gold" />
-                ))}
-              </div>
+            <p className="text-xs sm:text-sm text-brand-text leading-relaxed">
+              Rahman Textiles is an established textile destination situated on the Main Road in Kallakurichi, Tamil Nadu. We offer a comprehensive selection of sarees, unstitched fabrics, and ready-made clothing for the entire family.
+            </p>
 
-              <blockquote className="text-xs sm:text-sm italic text-brand-text leading-relaxed min-h-[70px] text-left">
-                &ldquo;{testimonial.content}&rdquo;
-              </blockquote>
+            <p className="text-xs sm:text-sm text-brand-textMuted leading-relaxed">
+              Our showroom operates both as a retail store for families preparing for weddings and festivals, and as a trusted wholesale source for boutique owners, tailors, and textile merchants who purchase fabrics by the metre and sarees in bulk.
+            </p>
+
+            {/* Credible Showroom Checklist */}
+            <div className="space-y-2.5 pt-2 border-t border-brand-beige">
+              {highlights.map((point, i) => (
+                <div key={i} className="flex items-start gap-2.5 text-xs text-brand-text">
+                  <div className="w-4 h-4 rounded-full bg-brand-burgundy text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-2.5 h-2.5 stroke-[3]" />
+                  </div>
+                  <span>{point}</span>
+                </div>
+              ))}
             </div>
 
-            <div className="mt-4 pt-4 border-t border-brand-gold/25 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-brand-gold shrink-0">
-                  <Image
-                    src={testimonial.avatar}
-                    alt={testimonial.name}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div className="text-left">
-                  <p className="text-xs font-bold text-brand-text">{testimonial.name}</p>
-                  <p className="text-[11px] text-brand-textMuted">
-                    {testimonial.role} • {testimonial.location}
-                  </p>
-                </div>
-              </div>
+            {/* Action Buttons */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-3">
+              <a
+                href="#contact-us"
+                className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 rounded text-xs font-semibold tracking-wide shadow transition-all duration-300 hover:scale-105 active:scale-95"
+              >
+                <span>Visit Showroom</span>
+                <MapPin className="w-3.5 h-3.5" />
+              </a>
 
-              {/* Dots */}
-              <div className="flex items-center gap-1.5">
-                {TESTIMONIALS_DATA.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setActiveTestimonial(i)}
-                    className={`h-2.5 rounded-full transition-all duration-300 ${
-                      i === activeTestimonial ? "bg-brand-burgundy w-5" : "bg-brand-gold/40 w-2.5 hover:bg-brand-gold"
-                    }`}
-                    aria-label={`Testimonial slide ${i + 1}`}
-                  />
-                ))}
-              </div>
+              <a
+                href={`https://wa.me/${BUSINESS_CONFIG.whatsapp}?text=Hello%20Rahman%20Textiles,%20I%20would%20like%20to%20learn%20more%20about%20your%20collections`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold inline-flex items-center gap-2 px-5 py-2.5 rounded text-xs font-bold tracking-wide shadow-sm transition-all duration-300 hover:scale-105 active:scale-95"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>Enquire on WhatsApp</span>
+              </a>
             </div>
 
           </div>

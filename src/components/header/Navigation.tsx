@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Menu } from "lucide-react";
+import { ChevronDown, Menu, MessageCircle } from "lucide-react";
+import { BUSINESS_CONFIG } from "@/config/business";
 import { MobileMenu } from "./MobileMenu";
 
 export function Navigation() {
@@ -13,21 +14,21 @@ export function Navigation() {
     { name: "Sarees Collection", href: "#sarees-section" },
     { name: "Women's Collections", href: "#category-grid" },
     { name: "Men's Collections", href: "#category-grid" },
-    { name: "Wedding Collections", href: "#category-grid" },
     { name: "Kids' Collections", href: "#category-grid" },
     { name: "Fabrics & Dress Materials", href: "#category-grid" },
+    { name: "Wedding Collections", href: "#sarees-section" },
   ];
 
   return (
     <>
-      <nav className="w-full bg-[#501D2A] text-white shadow-md sticky top-0 z-40 border-b border-[#3E141F]">
+      <nav className="w-full bg-brand-burgundy text-white shadow-md sticky top-0 z-40 border-b border-[#3E141F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Mobile view top row */}
           <div className="flex lg:hidden items-center justify-between h-12">
             <button
               onClick={() => setMobileOpen(true)}
-              className="p-1.5 rounded text-white hover:bg-[#682B3A] transition-colors"
+              className="p-1.5 rounded text-white hover:bg-brand-burgundySec transition-colors focus:outline-none"
               aria-label="Open mobile navigation"
             >
               <Menu className="w-6 h-6" />
@@ -35,12 +36,21 @@ export function Navigation() {
             <span className="text-xs font-serif tracking-widest uppercase text-brand-gold font-semibold">
               Rahman Textiles
             </span>
-            <div className="w-6" /> {/* Spacer for balance */}
+            <a
+              href={`https://wa.me/${BUSINESS_CONFIG.whatsapp}?text=Hello%20Rahman%20Textiles,%20I%20am%20contacting%20you%20from%20your%20website`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-1.5 text-[#25D366] hover:text-white transition-colors"
+              aria-label="Contact on WhatsApp"
+            >
+              <MessageCircle className="w-5 h-5 fill-current" />
+            </a>
           </div>
 
-          {/* Desktop Navigation: Centered Horizontally & Symmetrical */}
-          <div className="hidden lg:flex items-center justify-center h-13 py-0">
-            <div className="flex items-center justify-center space-x-7 xl:space-x-9 text-[13px] font-semibold tracking-wider uppercase text-white">
+          {/* Desktop Navigation: 5 Clean Links + Prominent WhatsApp CTA */}
+          <div className="hidden lg:flex items-center justify-between h-13 py-0">
+            {/* Centered Navigation Links */}
+            <div className="flex-1 flex items-center justify-center space-x-8 xl:space-x-10 text-[13px] font-semibold tracking-wider uppercase text-white">
               
               <Link
                 href="/"
@@ -49,7 +59,7 @@ export function Navigation() {
                 HOME
               </Link>
 
-              {/* Products with Dropdown */}
+              {/* Collections with Dropdown */}
               <div
                 className="relative"
                 onMouseEnter={() => setDropdownOpen(true)}
@@ -60,8 +70,12 @@ export function Navigation() {
                   onClick={() => setDropdownOpen(!dropdownOpen)}
                   aria-expanded={dropdownOpen}
                 >
-                  <span>PRODUCTS</span>
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${dropdownOpen ? "rotate-180 text-brand-gold" : ""}`} />
+                  <span>COLLECTIONS</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                      dropdownOpen ? "rotate-180 text-brand-gold" : ""
+                    }`}
+                  />
                 </button>
 
                 {dropdownOpen && (
@@ -81,6 +95,13 @@ export function Navigation() {
               </div>
 
               <a
+                href="#about-us"
+                className="py-3.5 transition-colors duration-200 hover:text-brand-gold text-white"
+              >
+                ABOUT
+              </a>
+
+              <a
                 href="#retail-wholesale"
                 className="py-3.5 transition-colors duration-200 hover:text-brand-gold text-white"
               >
@@ -88,40 +109,32 @@ export function Navigation() {
               </a>
 
               <a
-                href="#testimonials"
-                className="py-3.5 transition-colors duration-200 hover:text-brand-gold text-white"
-              >
-                TESTIMONIALS
-              </a>
-
-              <a
-                href="#store-locator"
-                className="py-3.5 transition-colors duration-200 hover:text-brand-gold text-white"
-              >
-                STORE LOCATOR
-              </a>
-
-              <a
-                href="#about-us"
-                className="py-3.5 transition-colors duration-200 hover:text-brand-gold text-white"
-              >
-                ABOUT US
-              </a>
-
-              <a
                 href="#contact-us"
                 className="py-3.5 transition-colors duration-200 hover:text-brand-gold text-white"
               >
-                CONTACT US
+                CONTACT
               </a>
 
+            </div>
+
+            {/* Prominent WhatsApp CTA on Desktop Navigation */}
+            <div className="flex-shrink-0 pl-4">
+              <a
+                href={`https://wa.me/${BUSINESS_CONFIG.whatsapp}?text=Hello%20Rahman%20Textiles,%20I%20would%20like%20to%20enquire%20about%20your%20collections`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-semibold shadow-md transition-all duration-300 hover:scale-105"
+              >
+                <MessageCircle className="w-3.5 h-3.5 fill-white" />
+                <span>WhatsApp Us</span>
+              </a>
             </div>
           </div>
 
         </div>
       </nav>
 
-      {/* Mobile Drawer (English-Only) */}
+      {/* Mobile Drawer (5 Clean Links) */}
       <MobileMenu isOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
     </>
   );

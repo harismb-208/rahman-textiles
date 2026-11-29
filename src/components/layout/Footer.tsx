@@ -7,6 +7,8 @@ import { Phone, Mail, Clock, MapPin, MessageCircle, Facebook, Instagram, Youtube
 import { BUSINESS_CONFIG } from "@/config/business";
 
 export function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="bg-brand-dark text-white pt-14 pb-8 border-t-2 border-brand-gold">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -32,10 +34,10 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Column 2: Quick Links */}
+          {/* Column 2: Quick Links (Aligned with Main Navigation) */}
           <div>
             <h4 className="text-sm font-serif font-bold text-brand-goldLight uppercase tracking-wider mb-4">
-              Quick Links
+              Navigation
             </h4>
             <ul className="space-y-2.5 text-xs text-gray-300">
               <li>
@@ -45,7 +47,12 @@ export function Footer() {
               </li>
               <li>
                 <a href="#sarees-section" className="hover:text-brand-gold transition-colors">
-                  Products
+                  Collections (Sarees & Fabrics)
+                </a>
+              </li>
+              <li>
+                <a href="#about-us" className="hover:text-brand-gold transition-colors">
+                  About Rahman Textiles
                 </a>
               </li>
               <li>
@@ -54,23 +61,8 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#testimonials" className="hover:text-brand-gold transition-colors">
-                  Testimonials
-                </a>
-              </li>
-              <li>
-                <a href="#store-locator" className="hover:text-brand-gold transition-colors">
-                  Store Locator
-                </a>
-              </li>
-              <li>
-                <a href="#about-us" className="hover:text-brand-gold transition-colors">
-                  About Us
-                </a>
-              </li>
-              <li>
                 <a href="#contact-us" className="hover:text-brand-gold transition-colors">
-                  Contact Us
+                  Contact & Location
                 </a>
               </li>
             </ul>
@@ -79,7 +71,7 @@ export function Footer() {
           {/* Column 3: Contact Us */}
           <div>
             <h4 className="text-sm font-serif font-bold text-brand-goldLight uppercase tracking-wider mb-4">
-              Contact Us
+              Contact Info
             </h4>
             <div className="space-y-3 text-xs text-gray-300">
               <a
@@ -147,38 +139,37 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 4: Store Location & Follow Us WhatsApp */}
+          {/* Column 4: Showroom Location & WhatsApp Connect */}
           <div>
             <h4 className="text-sm font-serif font-bold text-brand-goldLight uppercase tracking-wider mb-4">
-              Follow Us
+              Visit & Connect
             </h4>
             <p className="text-xs text-gray-400 mb-4">
-              Stay connected for the latest saree collections, festival arrivals, and wholesale updates.
+              Direct enquiry channel for retail shoppers and wholesale bulk purchasers.
             </p>
 
-            {/* WhatsApp Green Pill CTA */}
             <a
               href={`https://wa.me/${BUSINESS_CONFIG.whatsapp}?text=Hello%20Rahman%20Textiles,%20I%20am%20contacting%20you%20from%20your%20website`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#25D366] text-white font-semibold text-xs shadow-md hover:bg-[#20ba59] transition-all hover:scale-[1.02]"
+              className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#25D366] text-white font-semibold text-xs shadow-md hover:bg-[#20ba59] transition-all hover:scale-102"
             >
               <MessageCircle className="w-4 h-4 fill-white" />
-              <span>Chat with us on WhatsApp</span>
+              <span>Chat on WhatsApp</span>
             </a>
 
             <div className="mt-5 text-xs text-gray-400 flex items-start gap-2">
               <MapPin className="w-4 h-4 text-brand-gold shrink-0 mt-0.5" />
-              <span>Kallakurichi, Tamil Nadu – 606202, India</span>
+              <span>Main Road, Kallakurichi, Tamil Nadu – 606202, India</span>
             </div>
           </div>
 
         </div>
 
-        {/* Bottom Credits & Copyright */}
+        {/* Bottom Credits & Copyright (Dynamic Year) */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-2">
-          <p>© 2025 Rahman Textiles. All Rights Reserved.</p>
-          <p className="text-brand-gold/80 italic font-serif">Designed for elegance. Built for you.</p>
+          <p>© {currentYear} Rahman Textiles. All Rights Reserved.</p>
+          <p className="text-brand-gold/80 italic font-serif">Tradition Woven Into Every Choice</p>
         </div>
 
       </div>

@@ -37,7 +37,7 @@ export function HeroSlider() {
             opacity: 1,
             y: 0,
             duration: 0.8,
-            stagger: 0.12,
+            stagger: 0.1,
             ease: "power2.out",
           }
         );
@@ -57,7 +57,7 @@ export function HeroSlider() {
 
     const ctx = gsap.context(() => {
       gsap.to(bgImageRef.current, {
-        yPercent: 12,
+        yPercent: 10,
         ease: "none",
         scrollTrigger: {
           trigger: containerRef.current,
@@ -84,7 +84,7 @@ export function HeroSlider() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[400px] sm:h-[460px] md:h-[520px] lg:h-[580px] bg-brand-dark overflow-hidden select-none"
+      className="relative w-full h-[460px] sm:h-[500px] md:h-[540px] lg:h-[600px] bg-brand-dark overflow-hidden select-none"
     >
       
       {/* Background Slides with Subtle Parallax */}
@@ -103,8 +103,8 @@ export function HeroSlider() {
               priority={index === 0}
               className="object-cover object-right md:object-center"
             />
-            {/* Subtle balanced gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
+            {/* Subtle balanced gradient overlay for maximum readability */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
           </div>
         ))}
       </div>
@@ -114,17 +114,22 @@ export function HeroSlider() {
         <div ref={textContentRef} className="max-w-xl text-white pointer-events-auto">
           
           {/* Subtitle / Script style */}
-          <p className="font-serif italic text-2xl sm:text-3xl md:text-4xl text-brand-goldLight mb-2 tracking-wide drop-shadow">
+          <p className="font-serif italic text-base sm:text-lg md:text-xl text-brand-goldLight mb-2 tracking-wide drop-shadow">
             {slide.subtitle}
           </p>
 
           {/* Main Title */}
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold leading-tight mb-3 text-white drop-shadow-md">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-serif font-bold leading-[1.15] mb-3 text-white drop-shadow-md">
             {slide.title}
           </h1>
 
+          {/* Supporting Copy */}
+          <p className="text-xs sm:text-sm text-gray-200 leading-relaxed mb-4 max-w-lg drop-shadow">
+            {slide.description}
+          </p>
+
           {/* Category line */}
-          <p className="text-xs sm:text-sm font-semibold tracking-widest text-brand-gold uppercase mb-7 drop-shadow">
+          <p className="text-[11px] sm:text-xs font-semibold tracking-widest text-brand-gold uppercase mb-7 drop-shadow">
             {slide.categoryLine}
           </p>
 
@@ -152,7 +157,7 @@ export function HeroSlider() {
       {/* Left Slider Arrow */}
       <button
         onClick={prevSlide}
-        className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-brand-burgundy text-white flex items-center justify-center transition-all duration-300 hover:scale-110 border border-brand-gold/40 backdrop-blur-sm"
+        className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-brand-burgundy text-white flex items-center justify-center transition-all duration-300 hover:scale-110 border border-brand-gold/40 backdrop-blur-sm focus:outline-none"
         aria-label="Previous slide"
       >
         <ChevronLeft className="w-5 h-5 text-brand-goldLight" />
@@ -161,7 +166,7 @@ export function HeroSlider() {
       {/* Right Slider Arrow */}
       <button
         onClick={nextSlide}
-        className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-brand-burgundy text-white flex items-center justify-center transition-all duration-300 hover:scale-110 border border-brand-gold/40 backdrop-blur-sm"
+        className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-brand-burgundy text-white flex items-center justify-center transition-all duration-300 hover:scale-110 border border-brand-gold/40 backdrop-blur-sm focus:outline-none"
         aria-label="Next slide"
       >
         <ChevronRight className="w-5 h-5 text-brand-goldLight" />

@@ -1,4 +1,4 @@
-import { BusinessConfig, CollectionItem, VideoItem, TestimonialItem } from "@/types";
+import { BusinessConfig, CollectionItem, LookbookItem } from "@/types";
 
 export const BUSINESS_CONFIG: BusinessConfig = {
   name: "Rahman Textiles",
@@ -28,31 +28,51 @@ export const BUSINESS_CONFIG: BusinessConfig = {
     youtube: "https://youtube.com/@rahmantextiles",
     twitter: "https://x.com/rahmantextiles",
   },
-  description: "Rahman Textiles is a premier textile showroom in Kallakurichi, Tamil Nadu, offering an extensive selection of traditional silk sarees, women's & men's wear, wedding attire, kids' wear, and quality fabrics sold by the metre for both retail and wholesale buyers.",
+  description:
+    "Rahman Textiles is a premier textile showroom in Kallakurichi, Tamil Nadu, offering an extensive selection of traditional silk sarees, women's & men's wear, wedding attire, kids' wear, and quality fabrics sold by the metre for both retail and wholesale buyers.",
   badges: [
-    { title: "Wide Range of Collections", icon: "sparkles" },
-    { title: "Premium Quality Products", icon: "layers" },
-    { title: "Retail & Wholesale", icon: "box" },
-    { title: "Customer-Focused Service", icon: "heart" },
-    { title: "Comfortable Shopping Experience", icon: "store" },
+    {
+      title: "A Variety of Collections",
+      desc: "Sarees, fabrics, wedding attire, and readymade family garments under one roof.",
+      icon: "layers",
+    },
+    {
+      title: "Retail & Wholesale",
+      desc: "Single-piece purchases for families and bulk wholesale metre pricing for businesses.",
+      icon: "box",
+    },
+    {
+      title: "Textiles for Every Occasion",
+      desc: "Curated selections for festivals, weddings, casual wear, and custom tailoring.",
+      icon: "sparkles",
+    },
+    {
+      title: "Visit Us in Kallakurichi",
+      desc: "Convenient showroom located in the town centre with attentive in-person assistance.",
+      icon: "store",
+    },
   ],
 };
 
 export const HERO_SLIDES = [
   {
     id: "hero-1",
-    subtitle: "Timeless Elegance",
-    title: "Discover the Beauty of Traditional Textiles",
-    categoryLine: "SAREES  |  FABRICS  |  READY-MADE CLOTHING",
+    subtitle: "Rahman Textiles · Kallakurichi",
+    title: "Tradition Woven Into Every Choice",
+    description:
+      "Explore sarees, fabrics and clothing for every occasion. Discover a wide selection for retail and wholesale at Rahman Textiles, Kallakurichi.",
+    categoryLine: "SAREES  ·  FABRICS  ·  READY-MADE CLOTHING",
     image: "/images/banners/hero-01.jpg",
     ctaPrimary: "Explore Collections",
     ctaSecondary: "Retail & Wholesale",
   },
   {
     id: "hero-2",
-    subtitle: "Grand Wedding & Silk Collections",
-    title: "Exquisite Weaves for Every Special Celebration",
-    categoryLine: "BRIDAL  |  KANCHIPURAM SILK  |  FESTIVE WEAR",
+    subtitle: "Wedding & Festive Specials",
+    title: "Exquisite Weaves for Life's Celebrations",
+    description:
+      "From traditional bridal silks to everyday dress materials, crafted with authentic elegance for families and wholesale buyers.",
+    categoryLine: "BRIDAL WEAR  ·  KANCHIPURAM SILK  ·  DRESS MATERIALS",
     image: "/images/banners/hero-02.jpg",
     ctaPrimary: "View Collections",
     ctaSecondary: "Wholesale Enquiry",
@@ -63,9 +83,9 @@ export const SAREE_CAROUSEL_ITEMS: CollectionItem[] = [
   {
     id: "saree-01",
     title: "Kanchipuram Silk Saree",
-    description: "Rich magenta silk with authentic zari borders and temple motifs.",
+    description: "Rich magenta silk with authentic zari borders and traditional temple motifs.",
     image: "/images/sarees/saree-01.jpg",
-    category: "sarees",
+    category: "Sarees",
     badge: "Traditional Silk",
   },
   {
@@ -73,7 +93,7 @@ export const SAREE_CAROUSEL_ITEMS: CollectionItem[] = [
     title: "Bridal Silk Saree",
     description: "Vibrant pink festive saree designed with intricate golden floral motifs.",
     image: "/images/sarees/saree-02.jpg",
-    category: "sarees",
+    category: "Sarees",
     badge: "Wedding Special",
   },
   {
@@ -81,7 +101,7 @@ export const SAREE_CAROUSEL_ITEMS: CollectionItem[] = [
     title: "Royal Silk & Party Wear",
     description: "Regal peacock blue silk saree with shimmering golden pallu.",
     image: "/images/sarees/saree-03.jpg",
-    category: "sarees",
+    category: "Sarees",
     badge: "Party Wear",
   },
 ];
@@ -91,78 +111,66 @@ export const CATEGORY_GRID_ITEMS = [
     id: "womens",
     title: "Women's Collections",
     subtitle: "Ethnic wear for every occasion",
-    description: "Explore salwar suits, kurtis, lehengas, and contemporary ethnic ensembles.",
+    description: "Salwar suits, kurtis, lehengas, and contemporary ethnic ensembles.",
     image: "/images/womens/womens-01.jpg",
-    cta: "Shop Now",
-    link: "#collections",
+    cta: "Enquire Collection",
+    categoryKey: "Women's Clothing",
   },
   {
     id: "mens",
     title: "Men's Collections",
     subtitle: "Stylish & traditional wear",
-    description: "Discover dhotis, wedding kurtas, formal shirts, and matching fabric sets.",
+    description: "Dhotis, wedding kurtas, formal shirts, and matching fabric sets.",
     image: "/images/mens/mens-01.jpg",
-    cta: "Shop Now",
-    link: "#collections",
+    cta: "Enquire Collection",
+    categoryKey: "Men's Clothing",
   },
   {
     id: "kids",
     title: "Kids' Collections",
-    subtitle: "Trendy & comfortable",
-    description: "Colorful festive attire, pattu pavadai, sherwanis, and daily comfort wear.",
+    subtitle: "Festive & comfortable",
+    description: "Festive attire, pattu pavadai, sherwanis, and daily comfort wear.",
     image: "/images/kids/kids-01.jpg",
-    cta: "Shop Now",
-    link: "#collections",
+    cta: "Enquire Collection",
+    categoryKey: "Kids' Clothing",
   },
   {
     id: "fabrics",
     title: "Fabrics & Dress Materials",
     subtitle: "Premium fabrics by the metre",
-    description: "Wide variety of silk, cotton, linen, brocade, and lining materials for tailoring.",
+    description: "Silk, cotton, linen, brocade, and lining materials sold by the metre for tailoring.",
     image: "/images/fabrics/fabrics-01.jpg",
-    cta: "Shop Now",
-    link: "#fabrics-section",
+    cta: "Enquire Fabrics",
+    categoryKey: "Fabrics & Dress Materials",
   },
 ];
 
-export const VIDEO_ITEMS: VideoItem[] = [
+export const LOOKBOOK_ITEMS: LookbookItem[] = [
   {
-    id: "vid-1",
-    title: "Silk Saree Collection",
+    id: "look-1",
+    title: "Silk Saree Collection Showcase",
     category: "Sarees",
+    description: "Explore the sheen, rich zari borders, and classic drape of our curated silk sarees.",
     thumbnail: "/images/videos/video-01.jpg",
+    socialUrl: "https://instagram.com/rahmantextiles",
+    platform: "Instagram",
   },
   {
-    id: "vid-2",
-    title: "Fabric Showcase",
-    category: "Fabrics by Metre",
+    id: "look-2",
+    title: "Fabrics by the Metre Showcase",
+    category: "Fabrics",
+    description: "A closer look at unstitched silk, cotton, and brocade materials ready for bespoke tailoring.",
     thumbnail: "/images/videos/video-02.jpg",
+    socialUrl: "https://instagram.com/rahmantextiles",
+    platform: "Instagram",
   },
   {
-    id: "vid-3",
-    title: "Wedding Collection",
-    category: "Bridal Wear",
+    id: "look-3",
+    title: "Bridal & Wedding Collection",
+    category: "Wedding",
+    description: "Traditional bridal sarees and family matching textiles curated for marriage celebrations.",
     thumbnail: "/images/videos/video-03.jpg",
-  },
-];
-
-export const TESTIMONIALS_DATA: TestimonialItem[] = [
-  {
-    id: "test-1",
-    name: "Happy Customer",
-    role: "Regular Shopper",
-    content: "Excellent collection and very good quality. The staff is polite and helpful. Highly recommended!",
-    rating: 5,
-    avatar: "/images/testimonials/customer-01.jpg",
-    location: "Kallakurichi",
-  },
-  {
-    id: "test-2",
-    name: "Wholesale Partner",
-    role: "Retail Shop Owner",
-    content: "We source our wholesale fabrics and sarees from Rahman Textiles. Honest pricing and consistent fabric quality every single time.",
-    rating: 5,
-    avatar: "/images/testimonials/customer-01.jpg",
-    location: "Villupuram",
+    socialUrl: "https://youtube.com/@rahmantextiles",
+    platform: "YouTube",
   },
 ];

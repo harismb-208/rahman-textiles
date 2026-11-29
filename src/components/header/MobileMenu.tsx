@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { X, Phone, Mail, Clock, MapPin } from "lucide-react";
+import { X, Phone, Mail, Clock, MapPin, MessageCircle } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
 
 interface MobileMenuProps {
@@ -37,56 +37,41 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-full text-brand-text hover:bg-black/10"
+            className="p-1 rounded-full text-brand-text hover:bg-black/10 focus:outline-none"
             aria-label="Close menu"
           >
             <X className="w-5 h-5 text-brand-burgundy" />
           </button>
         </div>
 
-        {/* Navigation Links (English Only) */}
+        {/* WhatsApp Mobile Banner Button */}
+        <div className="p-3 bg-brand-ivory/50 border-b border-brand-beige">
+          <a
+            href={`https://wa.me/${BUSINESS_CONFIG.whatsapp}?text=Hello%20Rahman%20Textiles,%20I%20am%20enquiring%20about%20your%20collections`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-full bg-[#25D366] text-white text-xs font-bold shadow-sm"
+          >
+            <MessageCircle className="w-4 h-4 fill-white" />
+            <span>Chat on WhatsApp</span>
+          </a>
+        </div>
+
+        {/* Streamlined Navigation Links */}
         <div className="flex-1 py-4 px-4 space-y-1 text-sm font-medium text-brand-text">
           <Link
             href="/"
             onClick={onClose}
             className="block py-2.5 px-3 rounded hover:bg-brand-ivory hover:text-brand-burgundy transition-colors font-semibold"
           >
-            HOME
+            Home
           </Link>
           <a
             href="#sarees-section"
             onClick={onClose}
             className="block py-2.5 px-3 rounded hover:bg-brand-ivory hover:text-brand-burgundy transition-colors"
           >
-            Sarees Collection
-          </a>
-          <a
-            href="#category-grid"
-            onClick={onClose}
-            className="block py-2.5 px-3 rounded hover:bg-brand-ivory hover:text-brand-burgundy transition-colors"
-          >
-            Explore Collections
-          </a>
-          <a
-            href="#retail-wholesale"
-            onClick={onClose}
-            className="block py-2.5 px-3 rounded hover:bg-brand-ivory hover:text-brand-burgundy transition-colors"
-          >
-            Retail & Wholesale
-          </a>
-          <a
-            href="#testimonials"
-            onClick={onClose}
-            className="block py-2.5 px-3 rounded hover:bg-brand-ivory hover:text-brand-burgundy transition-colors"
-          >
-            Testimonials
-          </a>
-          <a
-            href="#store-locator"
-            onClick={onClose}
-            className="block py-2.5 px-3 rounded hover:bg-brand-ivory hover:text-brand-burgundy transition-colors"
-          >
-            Store Locator
+            Collections (Sarees & Fabrics)
           </a>
           <a
             href="#about-us"
@@ -96,30 +81,37 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             About Us
           </a>
           <a
+            href="#retail-wholesale"
+            onClick={onClose}
+            className="block py-2.5 px-3 rounded hover:bg-brand-ivory hover:text-brand-burgundy transition-colors"
+          >
+            Retail & Wholesale
+          </a>
+          <a
             href="#contact-us"
             onClick={onClose}
             className="block py-2.5 px-3 rounded hover:bg-brand-ivory hover:text-brand-burgundy transition-colors"
           >
-            Contact Us
+            Contact & Directions
           </a>
         </div>
 
         {/* Contact info bottom */}
         <div className="p-4 border-t border-brand-beige bg-brand-ivory/60 text-xs text-brand-text space-y-2.5">
           <div className="flex items-center gap-2">
-            <Phone className="w-3.5 h-3.5 text-brand-burgundy" />
+            <Phone className="w-3.5 h-3.5 text-brand-burgundy shrink-0" />
             <span className="font-medium">{BUSINESS_CONFIG.phoneDisplay}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Mail className="w-3.5 h-3.5 text-brand-burgundy" />
+            <Mail className="w-3.5 h-3.5 text-brand-burgundy shrink-0" />
             <span>{BUSINESS_CONFIG.email}</span>
           </div>
           <div className="flex items-center gap-2">
-            <Clock className="w-3.5 h-3.5 text-brand-burgundy" />
+            <Clock className="w-3.5 h-3.5 text-brand-burgundy shrink-0" />
             <span>{BUSINESS_CONFIG.openingHours.timing}</span>
           </div>
           <div className="flex items-center gap-2">
-            <MapPin className="w-3.5 h-3.5 text-brand-burgundy" />
+            <MapPin className="w-3.5 h-3.5 text-brand-burgundy shrink-0" />
             <span>Kallakurichi, Tamil Nadu</span>
           </div>
         </div>

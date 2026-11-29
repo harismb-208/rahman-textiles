@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { Sparkles, Layers, Box, HeartHandshake, Store } from "lucide-react";
+import { Layers, Box, Sparkles, MapPin } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -19,7 +19,6 @@ export function WhyChooseUs() {
     const ctx = gsap.context(() => {
       const items = containerRef.current?.children;
       if (items) {
-        // Stagger card entrance
         gsap.fromTo(
           items,
           { opacity: 0, y: 25 },
@@ -37,18 +36,17 @@ export function WhyChooseUs() {
           }
         );
 
-        // Gentle scale for the circular icon badges
         const iconBadges = containerRef.current?.querySelectorAll(".feature-icon-badge");
         if (iconBadges && iconBadges.length > 0) {
           gsap.fromTo(
             iconBadges,
-            { scale: 0.6, opacity: 0 },
+            { scale: 0.7, opacity: 0 },
             {
               scale: 1,
               opacity: 1,
               duration: 0.7,
               stagger: 0.1,
-              ease: "back.out(1.6)",
+              ease: "back.out(1.5)",
               scrollTrigger: {
                 trigger: containerRef.current,
                 start: "top 85%",
@@ -65,29 +63,24 @@ export function WhyChooseUs() {
 
   const features = [
     {
-      icon: Sparkles,
-      title: "Wide Range of Collections",
-      desc: "Sarees, fabrics, wedding attire, and readymade family garments under one roof.",
-    },
-    {
       icon: Layers,
-      title: "Premium Quality Products",
-      desc: "Carefully curated fabrics with genuine color-fastness, durability, and texture.",
+      title: "A Variety of Collections",
+      desc: "Traditional silk sarees, festive garments, and fabrics by the metre under one roof.",
     },
     {
       icon: Box,
       title: "Retail & Wholesale",
-      desc: "Individual purchases for families and bulk wholesale metre pricing for retailers.",
+      desc: "Serving individual shoppers, families, and bulk wholesale buyers across districts.",
     },
     {
-      icon: HeartHandshake,
-      title: "Customer-Focused Service",
-      desc: "Helpful sales staff assisting your textile selection and color matching needs.",
+      icon: Sparkles,
+      title: "Textiles for Every Occasion",
+      desc: "Curated selections for weddings, festival celebrations, everyday wear, and custom tailoring.",
     },
     {
-      icon: Store,
-      title: "Comfortable Shopping Experience",
-      desc: "Spacious showroom in Kallakurichi with well-organized, welcoming counters.",
+      icon: MapPin,
+      title: "Visit Us in Kallakurichi",
+      desc: "Conveniently located showroom in the town centre with warm, attentive in-person service.",
     },
   ];
 
@@ -97,24 +90,25 @@ export function WhyChooseUs() {
         
         <SectionHeading
           title="Why Choose Rahman Textiles"
+          subtitle="Honest quality, product variety, and dedicated customer care for all your textile needs."
         />
 
-        {/* 5 Feature Columns */}
-        <div ref={containerRef} className="grid grid-cols-2 md:grid-cols-5 gap-4 lg:gap-6 text-center">
+        {/* 4 Feature Columns: Clean, balanced, credible */}
+        <div ref={containerRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
           {features.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div
                 key={idx}
-                className="group p-4 rounded-xl bg-brand-ivory border border-brand-gold/30 hover:border-brand-gold transition-all duration-400 hover:shadow-lg hover:-translate-y-1.5 flex flex-col items-center justify-between"
+                className="group p-6 rounded-xl bg-brand-ivory border border-brand-gold/30 hover:border-brand-gold transition-all duration-400 hover:shadow-lg hover:-translate-y-1.5 flex flex-col items-center justify-between"
               >
-                <div className="feature-icon-badge w-12 h-12 rounded-full bg-brand-gold/15 text-brand-burgundy flex items-center justify-center mb-3 transition-transform duration-400 group-hover:scale-110 group-hover:bg-brand-burgundy group-hover:text-white shadow-sm">
-                  <Icon className="w-6 h-6 stroke-[1.5]" />
+                <div className="feature-icon-badge w-12 h-12 rounded-full bg-brand-gold/15 text-brand-burgundy flex items-center justify-center mb-4 transition-transform duration-400 group-hover:scale-110 group-hover:bg-brand-burgundy group-hover:text-white shadow-sm">
+                  <Icon className="w-5 h-5 stroke-[1.75]" />
                 </div>
-                <h4 className="text-xs sm:text-sm font-serif font-bold text-brand-text mb-1.5 group-hover:text-brand-burgundy transition-colors">
+                <h3 className="text-base font-serif font-bold text-brand-text mb-2 group-hover:text-brand-burgundy transition-colors">
                   {item.title}
-                </h4>
-                <p className="text-[11px] text-brand-textMuted leading-normal">
+                </h3>
+                <p className="text-xs text-brand-textMuted leading-relaxed">
                   {item.desc}
                 </p>
               </div>

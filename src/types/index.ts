@@ -29,6 +29,7 @@ export interface BusinessConfig {
   description: string;
   badges: Array<{
     title: string;
+    desc: string;
     icon: string;
   }>;
 }
@@ -42,20 +43,12 @@ export interface CollectionItem {
   badge?: string;
 }
 
-export interface VideoItem {
+export interface LookbookItem {
   id: string;
   title: string;
   category: string;
+  description: string;
   thumbnail: string;
-  youtubeId?: string;
-}
-
-export interface TestimonialItem {
-  id: string;
-  name: string;
-  role: string;
-  content: string;
-  rating: number;
-  avatar: string;
-  location: string;
+  socialUrl: string;
+  platform: "Instagram" | "YouTube";
 }
