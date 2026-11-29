@@ -43,7 +43,7 @@ export default function HomePage() {
         {/* About Rahman Textiles: Image Reveals from Left, Text from Right */}
         <AboutSection />
 
-        {/* Dedicated Retail & Wholesale Section with Wholesale Enquiry Form */}
+        {/* Retail & Wholesale Services */}
         <RetailWholesale />
 
         {/* Contact, Store Location & Quick Enquiry Form */}

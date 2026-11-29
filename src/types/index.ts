@@ -48,7 +48,7 @@ export interface LookbookItem {
   title: string;
   category: string;
   description: string;
-  thumbnail: string;
-  socialUrl: string;
-  platform: "Instagram" | "YouTube";
+  reelUrl: string;
+  embedUrl: string;
+  shortcode: string;
 }
